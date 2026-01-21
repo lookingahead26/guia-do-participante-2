@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looking Ahead 2026 - Manual do Participante</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #111111;
+            --accent: #e63946;
+            --accent-dark: #b8202d;
+            --white: #ffffff;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-800: #262626;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--white); line-height: 1.8; }
+        
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 20px; background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%); position: relative; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center top, rgba(230, 57, 70, 0.08) 0%, transparent 60%); pointer-events: none; }
+        .hero-content { position: relative; max-width: 800px; }
+        .hero-subtitle { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 30px; }
+        .hero-title { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; line-height: 1.1; }
+        .hero-title span { color: var(--accent); }
+        .hero-date { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 30px; }
+        .hero-date-item { display: flex; align-items: center; gap: 10px; color: var(--gray-300); font-size: 1rem; }
+        .hero-date-item svg { width: 20px; height: 20px; color: var(--accent); }
+        
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 80px 20px; border-bottom: 1px solid var(--gray-800); }
+        .section-title { font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; margin-bottom: 30px; letter-spacing: 1px; }
+        .section-text { font-size: 1.1rem; color: var(--gray-300); margin-bottom: 20px; }
+        .section-text strong { color: var(--white); font-weight: 600; }
+        .section-text em { color: var(--accent); font-style: normal; font-weight: 500; }
+        
+        .cta-section { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); padding: 60px 20px; text-align: center; }
+        .cta-icon { font-size: 3.5rem; margin-bottom: 20px; }
+        .cta-title { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 2px; }
+        .cta-text { font-size: 1.15rem; margin-bottom: 10px; opacity: 0.95; }
+        .cta-subtext { font-size: 0.95rem; opacity: 0.85; margin-bottom: 30px; }
+        .cta-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--white); color: var(--accent-dark); padding: 18px 40px; border-radius: 50px; font-weight: 700; font-size: 1.1rem; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        .cta-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+        .cta-btn svg { width: 24px; height: 24px; }
+        
+        .location-card { background: var(--secondary); border: 1px solid var(--gray-800); border-radius: 16px; padding: 40px; margin-bottom: 30px; }
+        .location-name { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
+        .location-address { color: var(--gray-400); font-size: 1rem; margin-bottom: 25px; }
+        .location-btn { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 2px solid var(--accent); color: var(--accent); padding: 14px 28px; border-radius: 50px; font-weight: 600; font-size: 1rem; text-decoration: none; transition: all 0.3s ease; }
+        .location-btn:hover { background: var(--accent); color: var(--white); }
+        .location-btn svg { width: 20px; height: 20px; }
+        
+        .transport-item { display: flex; align-items: flex-start; gap: 15px; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid var(--gray-800); margin-bottom: 15px; }
+        .transport-item.highlight { background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(184, 32, 45, 0.05) 100%); border-color: var(--accent); }
+        .transport-item svg { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+        .transport-item strong { color: var(--white); }
+        .transport-item span { color: var(--gray-400); font-size: 0.95rem; }
+        
+        .dress-box { background: var(--secondary); border: 1px solid var(--gray-800); border-radius: 16px; padding: 40px; text-align: center; }
+        .dress-title { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; color: var(--accent); }
+        .dress-text { color: var(--gray-300); font-size: 1rem; }
+        
+        .hotels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+        .hotel-card { background: var(--secondary); border: 1px solid var(--gray-800); border-radius: 12px; padding: 25px; transition: all 0.3s ease; }
+        .hotel-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .hotel-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+        .hotel-address { font-size: 0.9rem; color: var(--gray-500); margin-bottom: 8px; }
+        .hotel-distance { font-size: 0.85rem; color: var(--accent); margin-bottom: 10px; }
+        .hotel-amenities { font-size: 0.85rem; color: var(--gray-400); margin-bottom: 15px; }
+        .hotel-link { color: var(--accent); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+        .hotel-link:hover { text-decoration: underline; }
+        
+        .restaurants-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .restaurant-card { background: var(--secondary); border: 1px solid var(--gray-800); border-radius: 12px; padding: 20px; }
+        .restaurant-emoji { font-size: 1.5rem; margin-bottom: 10px; }
+        .restaurant-name { font-weight: 700; font-size: 1rem; margin-bottom: 5px; }
+        .restaurant-address { font-size: 0.85rem; color: var(--gray-500); }
+        
+        .checklist { margin-top: 30px; }
+        .checklist-item { display: flex; align-items: center; gap: 15px; padding: 20px 25px; background: var(--secondary); border: 1px solid var(--gray-800); border-radius: 12px; font-size: 1rem; color: var(--gray-300); margin-bottom: 15px; }
+        .checklist-item svg { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+        
+        .steps-container { margin-top: 30px; }
+        .step-item { display: flex; gap: 20px; margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--gray-800); }
+        .step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .step-number { width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.2rem; flex-shrink: 0; }
+        .step-content h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+        .step-content p { color: var(--gray-400); font-size: 0.95rem; }
+        .step-content a { color: var(--accent); text-decoration: none; }
+        .step-content a:hover { text-decoration: underline; }
+        
+        .whatsapp-section { background: var(--secondary); padding: 50px 20px; text-align: center; }
+        .whatsapp-text { color: var(--gray-400); margin-bottom: 20px; font-size: 1rem; }
+        .whatsapp-btn { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: var(--white); padding: 16px 32px; border-radius: 50px; font-weight: 600; font-size: 1rem; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+        .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); }
+        .whatsapp-btn svg { width: 24px; height: 24px; }
+        
+        footer { background: var(--primary); padding: 40px 20px; text-align: center; border-top: 1px solid var(--gray-800); }
+        footer p { color: var(--gray-500); font-size: 0.9rem; }
+        footer a { color: var(--gray-400); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+        .back-to-top { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; text-decoration: none; margin-bottom: 20px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .back-to-top:hover { text-decoration: underline; }
+        
+        @media (max-width: 768px) {
+            .hero { min-height: auto; padding: 80px 20px 60px; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 0.7rem; }
+            .hero-date { flex-direction: column; gap: 15px; }
+            .section { padding: 60px 20px; }
+            .section-title { font-size: 1.3rem; }
+            .cta-title { font-size: 1.5rem; }
+            .cta-btn { padding: 16px 30px; font-size: 1rem; }
+            .location-card { padding: 25px; }
+            .step-item { flex-direction: column; gap: 15px; }
+            .hotels-grid, .restaurants-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <p class="hero-subtitle">Manual do Participante</p>
+            <h1 class="hero-title">LOOKING <span>AHEAD</span> 2026</h1>
+            <div class="hero-date">
+                <div class="hero-date-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>06 e 07 de Fevereiro de 2026</span>
+                </div>
+                <div class="hero-date-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>13h às 20h</span>
+                </div>
+                <div class="hero-date-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Vibra São Paulo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">SEJA MUITO BEM-VINDO AO LOOKING AHEAD 2026</h2>
+            <p class="section-text">Se você está lendo este manual, é porque faz parte de um grupo seleto de empresários e líderes que decidiram olhar além do presente.</p>
+            <p class="section-text"><strong>Este material foi pensado para te ajudar a viver a experiência com presença total.</strong> Para que você aproveite cada palestra, cada conexão, cada insight — ao lado das mentes mais visionárias do mercado brasileiro.</p>
+            <p class="section-text">Você construiu muito até aqui. Cresceu na raça, tomou decisões difíceis, fez dar certo quando muitos duvidaram.</p>
+            <p class="section-text">Mas chega um momento em que esforço sozinho não resolve mais.</p>
+            <p class="section-text">O que falta é o <em>ambiente certo</em>. É estar cercado por quem pensa grande, por quem te desafia a ir além.</p>
+            <p class="section-text"><strong>Esses dois dias marcam o início de uma nova fase. A fase em que você não escala só a empresa — mas a forma como você pensa, decide e lidera.</strong></p>
+            <p class="section-text">Aproveite tudo. Você está no lugar certo.</p>
+            <p class="section-text" style="margin-top: 30px;"><strong>Equipe V4 Company</strong></p>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-icon">🎫</div>
+            <h3 class="cta-title">CONFIRME SUA PRESENÇA</h3>
+            <p class="cta-text">Este passo é <strong>obrigatório</strong> para garantir sua entrada no evento!</p>
+            <p class="cta-subtext">Preencha o formulário abaixo para validar sua participação nos dias 06 e 07 de fevereiro</p>
+            <a href="https://forms.gle/mzN3o9C4URX3faCn7" target="_blank" class="cta-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                CONFIRMAR MINHA PRESENÇA
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">VIBRA SÃO PAULO</h2>
+            <div class="location-card">
+                <h3 class="location-name">Vibra São Paulo</h3>
+                <p class="location-address">Av. das Nações Unidas, 17955 – Vila Almeida, Santo Amaro – São Paulo/SP</p>
+                <p class="section-text" style="margin-bottom: 25px;">O evento será realizado em São Paulo, no Vibra São Paulo, uma das casas de eventos mais modernas da cidade. Fácil acesso, ambiente inspirador e estrutura completa para uma experiência transformadora.</p>
+                <a href="https://maps.google.com/?q=Av.+das+Nações+Unidas,+17955+-+Vila+Almeida,+São+Paulo" target="_blank" class="location-btn">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    ABRIR LOCALIZAÇÃO
+                </a>
+            </div>
+            
+            <h3 class="section-title" style="font-size: 1.2rem; margin-top: 40px;">COMO CHEGAR</h3>
+            
+            <div class="transport-item highlight">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                <div><strong>⭐ Uber/99 (Recomendado)</strong><br><span>Av. das Nações Unidas, 17955 – Vila Almeida, São Paulo.<br><em style="color: var(--accent);">Vagas de estacionamento limitadas – recomendamos fortemente o transporte por aplicativo!</em></span></div>
+            </div>
+            <div class="transport-item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                <div><strong>Metrô</strong><br><span>Estação Santo Amaro (Linha 5-Lilás) – aproximadamente 2km do local</span></div>
+            </div>
+            <div class="transport-item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                <div><strong>Trem</strong><br><span>CPTM Linha 9-Esmeralda (Estação Santo Amaro)</span></div>
+            </div>
+            <div class="transport-item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                <div><strong>Aeroporto indicado</strong><br><span>Congonhas (CGH) – aproximadamente 12km do local</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">O DRESS CODE OFICIAL SERÁ O BUSINESS CASUAL</h2>
+            <div class="dress-box">
+                <p class="dress-title">Vista-se com conforto e elegância</p>
+                <p class="dress-text">Sugerimos looks que transmitam profissionalismo, mas não se limite a eles.<br><br><strong>Importante lembrar:</strong> o espaço é climatizado e haverá momentos de networking. Venha preparado para fazer conexões!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">OPÇÕES DE HOSPEDAGEM PRÓXIMAS</h2>
+            <p class="section-text">Selecionamos alguns hotéis para garantir conforto e praticidade durante sua experiência.</p>
+            <div class="hotels-grid">
+                <div class="hotel-card">
+                    <h4 class="hotel-name">Blue Tree Premium Morumbi</h4>
+                    <p class="hotel-address">📍 Av. Roque Petroni Júnior, 1000</p>
+                    <p class="hotel-distance">~3km do evento</p>
+                    <p class="hotel-amenities">Piscina, academia, restaurante, Wi-Fi</p>
+                    <a href="https://www.bluetree.com.br" target="_blank" class="hotel-link">VER SITE DO HOTEL →</a>
+                </div>
+                <div class="hotel-card">
+                    <h4 class="hotel-name">Hotel Transamérica São Paulo</h4>
+                    <p class="hotel-address">📍 Av. das Nações Unidas, 18591</p>
+                    <p class="hotel-distance">~1km do evento</p>
+                    <p class="hotel-amenities">Spa, piscina, academia, restaurantes</p>
+                    <a href="https://www.transamerica.com.br" target="_blank" class="hotel-link">VER SITE DO HOTEL →</a>
+                </div>
+                <div class="hotel-card">
+                    <h4 class="hotel-name">Hilton São Paulo Morumbi</h4>
+                    <p class="hotel-address">📍 Av. das Nações Unidas, 12901</p>
+                    <p class="hotel-distance">~5km do evento</p>
+                    <p class="hotel-amenities">Spa, piscina, academia premium</p>
+                    <a href="https://www.hilton.com" target="_blank" class="hotel-link">VER SITE DO HOTEL →</a>
+                </div>
+                <div class="hotel-card">
+                    <h4 class="hotel-name">Grand Hyatt São Paulo</h4>
+                    <p class="hotel-address">📍 Av. das Nações Unidas, 13301</p>
+                    <p class="hotel-distance">~4km do evento</p>
+                    <p class="hotel-amenities">Spa, piscina, academia, restaurantes</p>
+                    <a href="https://www.hyatt.com" target="_blank" class="hotel-link">VER SITE DO HOTEL →</a>
+                </div>
+                <div class="hotel-card">
+                    <h4 class="hotel-name">Sheraton São Paulo WTC</h4>
+                    <p class="hotel-address">📍 Av. das Nações Unidas, 12559</p>
+                    <p class="hotel-distance">~5km do evento</p>
+                    <p class="hotel-amenities">Piscina, academia, business center</p>
+                    <a href="https://www.marriott.com" target="_blank" class="hotel-link">VER SITE DO HOTEL →</a>
+                </div>
+                <div class="hotel-card">
+                    <h4 class="hotel-name">Pullman São Paulo Vila Olímpia</h4>
+                    <p class="hotel-address">📍 R. Olimpíadas, 205</p>
+                    <p class="hotel-distance">~6km do evento</p>
+                    <p class="hotel-amenities">Rooftop, piscina, academia, bar</p>
+                    <a href="https://www.pullman.com" target="_blank" class="hotel-link">VER SITE DO HOTEL →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">OPÇÕES DE ALIMENTAÇÃO PRÓXIMAS</h2>
+            <div class="restaurants-grid">
+                <div class="restaurant-card"><div class="restaurant-emoji">🥩</div><h4 class="restaurant-name">Fogo de Chão</h4><p class="restaurant-address">📍 Av. dos Bandeirantes, 538 – Moema</p></div>
+                <div class="restaurant-card"><div class="restaurant-emoji">🍝</div><h4 class="restaurant-name">Terraço Itália</h4><p class="restaurant-address">📍 Av. Ipiranga, 344 – República</p></div>
+                <div class="restaurant-card"><div class="restaurant-emoji">🍣</div><h4 class="restaurant-name">Aizomê</h4><p class="restaurant-address">📍 Alameda Fernão Cardim, 39 – Jardins</p></div>
+                <div class="restaurant-card"><div class="restaurant-emoji">🍛</div><h4 class="restaurant-name">A Casa do Porco</h4><p class="restaurant-address">📍 R. Araújo, 124 – República</p></div>
+                <div class="restaurant-card"><div class="restaurant-emoji">🛍️</div><h4 class="restaurant-name">Shopping Morumbi – Praça de Alimentação</h4><p class="restaurant-address">📍 Av. Roque Petroni Júnior, 1089</p></div>
+                <div class="restaurant-card"><div class="restaurant-emoji">🥗</div><h4 class="restaurant-name">Fit Food</h4><p class="restaurant-address">📍 Av. Roque Petroni Júnior, 1089</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">COMO ACESSAR E CREDENCIAR SEU INGRESSO</h2>
+            <p class="section-text">Siga o passo a passo abaixo para garantir uma entrada ágil no dia do evento:</p>
+            <div class="steps-container">
+                <div class="step-item"><div class="step-number">1</div><div class="step-content"><h4>Acesse a plataforma EasyFlow</h4><p>Abra o aplicativo ou site da EasyFlow onde você adquiriu seu ingresso. <a href="https://help.easyflow.digital/pt-BR/articles/11885099-como-acessar-um-produto-adquirido-na-easyflow" target="_blank">Ver tutorial completo →</a></p></div></div>
+                <div class="step-item"><div class="step-number">2</div><div class="step-content"><h4>Faça login na sua conta</h4><p>Utilize o mesmo e-mail cadastrado na compra para acessar.</p></div></div>
+                <div class="step-item"><div class="step-number">3</div><div class="step-content"><h4>Localize seu ingresso</h4><p>Vá em "Meus Ingressos" ou "Minhas Compras" e encontre o Looking Ahead 2026.</p></div></div>
+                <div class="step-item"><div class="step-number">4</div><div class="step-content"><h4>Gere seu QR Code</h4><p>Clique no ingresso para visualizar e salve o QR Code no seu celular ou imprima.</p></div></div>
+                <div class="step-item"><div class="step-number">5</div><div class="step-content"><h4>Apresente no credenciamento</h4><p>No dia do evento, apresente o QR Code na entrada para validação e retirada da credencial.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">CHECKLIST DO PARTICIPANTE</h2>
+            <div class="checklist">
+                <div class="checklist-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>CELULAR CARREGADO E COM MEMÓRIA PARA FOTOS</span></div>
+                <div class="checklist-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>QR CODE SALVO OU IMPRESSO</span></div>
+                <div class="checklist-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>DOCUMENTO COM FOTO</span></div>
+                <div class="checklist-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>USE O NETWORKING A SEU FAVOR, FAÇA CONEXÕES</span></div>
+                <div class="checklist-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>VÁ DE UBER/99 (VAGAS DE ESTACIONAMENTO LIMITADAS)</span></div>
+                <div class="checklist-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>BOA ENERGIA (ESSA É OPCIONAL, MAS ALTAMENTE RECOMENDADA 😉)</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="whatsapp-section">
+        <p class="whatsapp-text">Se tiver qualquer dúvida ou precisar de ajuda, entre na nossa comunidade exclusiva do evento:</p>
+        <a href="https://chat.whatsapp.com/D6rfB7aINAoAiNZl1nP2sQ" target="_blank" class="whatsapp-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            ENTRAR NA COMUNIDADE DO WHATSAPP
+        </a>
+    </section>
+
+    <footer>
+        <a href="#top" class="back-to-top">↑ RETORNAR AO TOPO</a>
+        <p>2026 © V4 Company. Todos os direitos reservados.</p>
+        <p style="margin-top: 10px;"><a href="https://v4company.com/politica-de-privacidade">Políticas de privacidade</a></p>
+    </footer>
+</body>
+</html>
